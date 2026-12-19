@@ -8,7 +8,7 @@ export function proxy(request: NextRequest) {
   if (origin) {
     let originHost = "";
     try { originHost = new URL(origin).host; } catch {}
-    if (originHost !== request.nextUrl.host) {
+    if (originHost !== request.headers.get("host")) {
       return NextResponse.json({ error: "Cross-origin request blocked." }, { status: 403 });
     }
   }
